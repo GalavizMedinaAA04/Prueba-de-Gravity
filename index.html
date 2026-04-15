@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio de Desarrollador 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background 3D Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Overlay UI Content -->
+    <main class="content-wrapper">
+        <!-- Navegación -->
+        <nav class="navbar glass">
+            <div class="logo">Nexus<span>Dev</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Inicio</a></li>
+                <li><a href="#projects">Proyectos</a></li>
+                <li><a href="#minigame">Minijuego 3D</a></li>
+            </ul>
+        </nav>
+
+        <!-- Sección Hero -->
+        <section id="home" class="hero">
+            <div class="hero-text glass">
+                <p class="greeting">Hola Mundo, soy</p>
+                <h1 class="glitch" data-text="Alde">Alde</h1>
+                <h2>Ingeniero de Software & Artista Técnico 3D</h2>
+                <p class="description">Construyendo experiencias inmersivas impulsadas por la lógica impecable y diseños asombrosos.</p>
+                <a href="#projects" class="btn primary-btn">Ver mis obras</a>
+            </div>
+            <div class="hero-visual" style="position: relative; width: 45%; height: 60vh; border-radius: 20px; overflow: hidden; background: rgba(0,0,0,0.2); display: flex; justify-content: center; align-items: center; box-shadow: inset 0 0 50px rgba(0,0,0,0.5);">
+                <canvas id="hero-canvas" style="width: 100%; height: 100%;"></canvas>
+            </div>
+        </section>
+
+        <!-- Sección Proyectos -->
+        <section id="projects" class="projects">
+            <h2 class="section-title">Proyectos Destacados</h2>
+            <div class="project-grid">
+                <!-- Proyecto 1 -->
+                <div class="project-card glass">
+                    <div class="card-img" style="background: linear-gradient(135deg, #1f4037, #99f2c8);"></div>
+                    <div class="card-content">
+                        <h3>Simulador Ecológico VR</h3>
+                        <p>Plataforma para visualizar el impacto ambiental en bosques de pino utilizando Three.js y WebGL.</p>
+                        <span class="tag">Three.js</span>
+                        <span class="tag">WebGL</span>
+                    </div>
+                </div>
+                <!-- Proyecto 2 -->
+                <div class="project-card glass">
+                    <div class="card-img" style="background: linear-gradient(135deg, #f12711, #f5af19);"></div>
+                    <div class="card-content">
+                        <h3>Gestor de Partículas</h3>
+                        <p>Motor de físicas escrito desde cero para simular miles de partículas en tiempo real.</p>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Físicas</span>
+                    </div>
+                </div>
+                 <!-- Proyecto 3 -->
+                 <div class="project-card glass">
+                    <div class="card-img" style="background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);"></div>
+                    <div class="card-content">
+                        <h3>Dashboard Espacial</h3>
+                        <p>Interfaz de estilo de ciencia ficción alimentada con datos astronómicos ficticios en tiempo real.</p>
+                        <span class="tag">React</span>
+                        <span class="tag">D3.js</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Minijuego -->
+        <section id="minigame" class="minigame-section glass">
+            <div id="game-intro" class="game-ui">
+                <h2 class="section-title">¡Rompe los Cristales!</h2>
+                <p>Haz clic en los poliedros flotantes antes de que desaparezcan.</p>
+                <button id="startGameBtn" class="btn secondary-btn">Iniciar Minijuego</button>
+            </div>
+            
+            <div id="game-active-ui" style="display: none;">
+                <div class="score-board" style="margin-bottom: 1rem;">
+                    Puntos: <span id="score">0</span>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <button id="restartGameBtn" class="btn secondary-btn" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Reiniciar</button>
+                    <button id="exitGameBtn" class="btn primary-btn" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Salir</button>
+                </div>
+                <div id="game-container" style="width: 100%; height: 500px; border-radius: 15px; overflow: hidden; position: relative;">
+                    <canvas id="game-canvas"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer glass">
+            <p>Construido con <span class="heart">♥</span> y Three.js. (Modelos 3D generados procedimentalmente, listos para integrarse con Blender).</p>
+        </footer>
+    </main>
+
+    <!-- Importmap para usar ES Modules desde CDN -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
